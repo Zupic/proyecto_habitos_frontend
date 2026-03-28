@@ -25,7 +25,7 @@ const initialState: HabitState = {
 
 type markAsDoneThunkParmas = {
     habitId: string,
-    token: string
+        token: string
 }
 type addHabitThunkParmas = {
     token: string,
@@ -46,6 +46,7 @@ export const markAsDoneThunk = createAsyncThunk("habit/markAsDone", async ({ hab
     } else {
         return rejectWithValue("Failed to mark habit as done");
     }
+
 });
 export const fetchAddHabitThunk = createAsyncThunk("habit/fetchAddHabit", async ({ token, title, description }: addHabitThunkParmas) => {
     const response = await fetchAddHabit(token, title, description);
@@ -73,7 +74,7 @@ const habitSlice = createSlice({
         }).addCase(fetchAddHabitThunk.fulfilled, (state, action) => {
             console.log("action.payload:", action.payload);
             state.habits.push(action.payload);
-        });
+        });;
     }
 });
 
